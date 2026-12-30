@@ -2439,6 +2439,7 @@ typedef struct BaHostApi {
                                 const float *radii, size_t count, uint32_t *out_id);
   BaStatus (*object_set_instance_ids)(BaScene scene, uint32_t object, const uint32_t *ids,
                                       size_t count);
+  BaStatus (*object_key_hidden)(BaScene scene, uint32_t id, uint32_t frame, uint32_t hidden);
 } BaHostApi;
 
 /* Generic Native Extension API (ba-ext v2) & Armature Pose / Full-Body IK */
@@ -2499,6 +2500,10 @@ BaStatus ba_scene_point_cloud(BaScene scene, const char *name, const float *posi
 /* Per-instance random ids for an instance cloud object. */
 BaStatus ba_object_set_instance_ids(BaScene scene, uint32_t object, const uint32_t *ids,
                                     size_t count);
+
+/* Key an object's render and viewport visibility at frame (hidden != 0 hides it from
+ * that frame on; the keys hold until the next one). Engine-backed scenes only. */
+BaStatus ba_object_key_hidden(BaScene scene, uint32_t id, uint32_t frame, uint32_t hidden);
 
 const BaHostApi *ba_host_api(void);
 typedef int32_t (*BaBloodEntryFn)(const BaHostApi *api, BaScene scene);

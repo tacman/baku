@@ -1356,3 +1356,6 @@ BA_HIDDEN BaStatus ba_object_set_instance_ids(BaScene scene, uint32_t object, co
                                               size_t count) {
   BA_REQ_API(); return BA_TLS_HOST->object_set_instance_ids(scene, object, ids, count);
 }
+BA_HIDDEN BaStatus ba_object_key_hidden(BaScene scene, uint32_t id, uint32_t frame, uint32_t hidden) {
+  BA_REQ_API(); return BA_TLS_HOST->object_key_hidden(scene, id, frame, hidden);
+}
