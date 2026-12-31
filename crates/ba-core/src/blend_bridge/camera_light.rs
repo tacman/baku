@@ -136,6 +136,17 @@ fn track_to(file: &ba_blend::Blend<'_>) -> Option<Vec<u8>> {
     Some(record)
 }
 
+/// The camera whose Track To `stage_camera` evaluates (`BACAM001`), if any.
+pub(super) fn staged_camera(file: &ba_blend::Blend<'_>) -> Option<u64> {
+    track_to(file)?;
+    file.ids("GLOB")
+        .next()
+        .and_then(|g| g.follow("curscene"))
+        .or_else(|| file.ids("SC").next())?
+        .follow("camera")
+        .map(|c| c.old())
+}
+
 pub(super) fn stage_camera(file: &ba_blend::Blend<'_>, scene: &mut ba_scene_graph::Scene) {
     if let Some(bytes) = track_to(file) {
         let hash = ba_scene_graph::wire::slab_hash(13, 1, 1, bytes.len() as u64, &bytes);

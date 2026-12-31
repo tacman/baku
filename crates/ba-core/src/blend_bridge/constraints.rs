@@ -43,6 +43,7 @@ pub(super) fn solve(
     let mut parent_of = HashMap::new();
     let mut targets = HashMap::new();
     let mut active = HashSet::new();
+    let staged_camera = super::camera_light::staged_camera(blend);
     // An Empty that instances a collection positions renderable copies.
     let instancers: HashSet<_> = blend
         .ids("OB")
@@ -79,9 +80,11 @@ pub(super) fn solve(
         {
             targets.insert(old, list);
         }
-        // Camera Track-To uses `camera_light::stage_camera` (`BACAM001`) so
-        // its `constraint.cc::vectomat` rounding stays bit-identical.
-        if object.int("type") != 11
+        // A camera whose Track To `camera_light::stage_camera` evaluates
+        // (`BACAM001`) stays out, so its `constraint.cc::vectomat` rounding
+        // stays bit-identical. Every other constrained camera (animated, aimed
+        // at a bone, or with a constrained target) is solved here.
+        if (object.int("type") != 11 || Some(old) != staged_camera)
             && (scene.entities.contains_key(&id(old)) || instancers.contains(&old))
         {
             active.insert(old);
